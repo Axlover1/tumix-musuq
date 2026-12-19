@@ -15,6 +15,8 @@
 * **Identidad cultural peruana:** Arte vectorial propio inspirado en el **Tumi ceremonial**, paleta obsidiana/dorado/terracota en GRUB, Plymouth, LightDM, terminal e instalador Calamares, y configuración regional para Perú (`es_PE.UTF-8`).
 * **Suite educativa lista para aulas:** LibreOffice en español, GeoGebra, GCompris, Thonny, Calibre, GIMP, Inkscape, VLC y Kiwix (enciclopedias offline).
 
+* **Conectividad Wi-Fi lista para usar:** Incluye de fábrica controladores y firmware para tarjetas inalámbricas Intel, Realtek, Qualcomm/Atheros, Broadcom y adaptadores USB Wi-Fi.
+
 ## Cómo compilar la ISO desde este código fuente
 Cualquier usuario o institución puede auditar y reconstruir la imagen ISO de forma reproducible usando **Podman** (o Docker):
 
