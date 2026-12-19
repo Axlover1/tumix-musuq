@@ -9,3 +9,13 @@ firefox-esr-l10n-es-es
 locales
 sudo
 gparted
+
+# Controladores y firmware Wi-Fi / Bluetooth para laptops y adaptadores USB
+firmware-linux-free
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+network-manager-gnome
+wpasupplicant
