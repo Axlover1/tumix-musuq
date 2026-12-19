@@ -19,10 +19,16 @@
 Cualquier usuario o institución puede auditar y reconstruir la imagen ISO de forma reproducible usando **Podman** (o Docker):
 
 ```bash
-git clone https://https://github.com.git
+git clone https://github.com/Axlover1/tumix-musuq.git
 cd tumix-musuq
 ./build.sh
 ```
+
+## Autoría y canales oficiales verificados
+Este proyecto es desarrollado y mantenido por **Axlover1** (**iscariot2006** en Internet Archive). Ambos perfiles corresponden al mismo autor para garantizar la autenticidad de las imágenes ISO publicadas:
+
+* **Repositorio de código fuente (GitHub):** [https://github.com/Axlover1](https://github.com/Axlover1)
+* **Publicaciones oficiales de ISOs (Internet Archive):** [https://archive.org/details/@iscariot2006](https://archive.org/details/@iscariot2006)
 
 ## Licencia y homenaje
 Distribuido bajo licencia **GNU GPLv3**. Homenaje abierto a los pioneros del software libre en el Perú.
