@@ -1,0 +1,45 @@
+#!/bin/sh
+set -e
+
+# Forzar tema oscuro global en GTK3 y GTK2 (menús desplegables, diálogos y barras)
+mkdir -p /etc/gtk-3.0 /etc/gtk-2.0
+cat << "GTK3" > /etc/gtk-3.0/settings.ini
+[Settings]
+gtk-theme-name=Arc-Dark
+gtk-icon-theme-name=Papirus-Dark
+gtk-application-prefer-dark-theme=1
+GTK3
+
+cat << "GTK2" > /etc/gtk-2.0/gtkrc
+gtk-theme-name="Arc-Dark"
+gtk-icon-theme-name="Papirus-Dark"
+GTK2
+
+# Reemplazar menú clásico por Whisker Menu oscuro con ícono del Tumi
+if [ -f /etc/xdg/xfce4/panel/default.xml ]; then
+    sed -i "s/value=\"applicationsmenu\"/value=\"whiskermenu\"/" /etc/xdg/xfce4/panel/default.xml
+fi
+
+cat << "WHISKER" > /etc/xdg/xfce4/panel/whiskermenu-1.rc
+button-icon=tumix-logo
+button-title= TumiX
+button-single-row=true
+show-button-title=true
+show-button-icon=true
+launcher-show-name=true
+launcher-show-description=true
+hover-switch-category=true
+position-search-alternate=true
+position-commands-alternate=true
+menu-width=520
+menu-height=560
+menu-opacity=98
+WHISKER
+
+# Corregir resolución de GRUB una vez instalado en disco duro
+if [ -f /etc/default/grub ]; then
+    sed -i "s/^#*GRUB_GFXMODE=.*/GRUB_GFXMODE=1920x1080,1366x768,auto/" /etc/default/grub
+    grep -q "^GRUB_GFXMODE=" /etc/default/grub || echo "GRUB_GFXMODE=1920x1080,1366x768,auto" >> /etc/default/grub
+    grep -q "^GRUB_GFXPAYLOAD_LINUX=" /etc/default/grub || echo "GRUB_GFXPAYLOAD_LINUX=keep" >> /etc/default/grub
+    sed -i "s/quiet splash/quiet splash loglevel=3 udev.log_level=3/" /etc/default/grub
+fi

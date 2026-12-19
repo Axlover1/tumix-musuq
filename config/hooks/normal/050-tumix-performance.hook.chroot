@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+
+if [ -f /etc/default/zramswap ]; then
+    sed -i "s/^#*ALGO=.*/ALGO=zstd/" /etc/default/zramswap
+    sed -i "s/^#*PERCENT=.*/PERCENT=50/" /etc/default/zramswap
+fi
+
+mkdir -p /etc/xdg/xfce4/xfconf/xfce-perchannel-xml
+cat << "XFWM" > /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="use_compositing" type="bool" value="false"/>
+    <property name="theme" type="string" value="Arc-Dark"/>
+  </property>
+</channel>
+XFWM
+
+sed -i "/fastfetch/d" /etc/skel/.bashrc
+cat << "FFAUTO" >> /etc/skel/.bashrc
+command -v fastfetch >/dev/null 2>&1 && fastfetch --file /usr/share/tumix/tumix-ascii.txt --logo-color-1 yellow --logo-color-2 red -s OS:Kernel:Uptime:Shell:DE:WM:Theme:Icons:Terminal:Memory:Swap --pipe false
+FFAUTO

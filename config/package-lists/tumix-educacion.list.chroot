@@ -1,0 +1,30 @@
+# Estética e íconos
+papirus-icon-theme
+arc-theme
+fastfetch
+librsvg2-bin
+fonts-jetbrains-mono
+
+# Ofimática moderna (ONLYOFFICE Desktop Editors)
+
+# Proyección en otros dispositivos y gestión de pantallas
+arandr
+
+# Herramientas esenciales (Calculadora, PDF, Capturas)
+galculator
+evince
+flameshot
+
+# Educación, ciencias y programación
+geogebra
+gcompris-qt
+thonny
+calibre
+gimp
+inkscape
+vlc
+kiwix
+zram-tools
+plymouth
+plymouth-themes
+xfce4-whiskermenu-plugin

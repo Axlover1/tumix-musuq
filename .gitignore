@@ -1,0 +1,7 @@
+*.iso
+*.sha256
+*.qcow2
+*.bak
+config/packages.chroot/*.deb
+.build/
+cache/

@@ -1,0 +1,66 @@
+#!/bin/sh
+set -e
+
+# Actualizar caché de íconos
+gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
+
+# Configurar el botón de Aplicaciones del panel XFCE para que use el ícono del Tumi
+mkdir -p /etc/xdg/xfce4/panel
+cat << "PANELXML" > /etc/xdg/xfce4/panel/default.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=6;x=0;y=0"/>
+      <property name="length" type="uint" value="100"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="size" type="uint" value="32"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="1"/>
+        <value type="int" value="2"/>
+        <value type="int" value="3"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="6"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-1" type="string" value="applicationsmenu">
+      <property name="button-icon" type="string" value="tumix-logo"/>
+      <property name="button-title" type="string" value=" TumiX"/>
+    </property>
+    <property name="plugin-2" type="string" value="tasklist"/>
+    <property name="plugin-3" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-4" type="string" value="systray"/>
+    <property name="plugin-5" type="string" value="pulseaudio"/>
+    <property name="plugin-6" type="string" value="clock"/>
+  </property>
+</channel>
+PANELXML
+
+# Reemplazar todos los logos y banners de Calamares por el Tumi
+if [ -d /etc/calamares/branding/debian ]; then
+    for png in logo.png squid.png welcome.png; do
+        [ -f "/etc/calamares/branding/debian/$png" ] && cp /usr/share/icons/hicolor/256x256/apps/tumix-logo.png "/etc/calamares/branding/debian/$png"
+    done
+    sed -i "s/#292f34/#14110f/g; s/#eff0f1/#1c1917/g; s/#3daee9/#eab308/g; s/#31363b/#fafaf9/g" /etc/calamares/branding/debian/branding.desc 2>/dev/null || true
+    sed -i "s/Debian GNU\/Linux/TumiX Musuq/g; s/Debian/TumiX Musuq/g" /etc/calamares/branding/debian/branding.desc 2>/dev/null || true
+fi
+
+# Prompt de terminal bonito con colores TumiX y ejecución de fastfetch
+cat << "BASHRC" >> /etc/skel/.bashrc
+
+# Estilo de terminal TumiX Musuq
+PS1="\[\e[1;33m\][\[\e[1;31m\]\u\[\e[1;33m\]@\[\e[1;36m\]\h \[\e[1;37m\]\W\[\e[1;33m\]]\$\[\e[0m\] "
+command -v fastfetch >/dev/null 2>&1 && fastfetch --logo-color-1 yellow --logo-color-2 red
+BASHRC
+
+# Actualizar ícono del acceso directo de Calamares para que use tumix-logo
+sed -i "s/Icon=system-software-install/Icon=tumix-logo/g" /etc/xdg/autostart/tumix-desktop-fix.desktop 2>/dev/null || true

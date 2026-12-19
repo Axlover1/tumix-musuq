@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=TumiX Boot
+Description=Tema de arranque ceremonial TumiX Musuq
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/tumix-boot
+ScriptFile=/usr/share/plymouth/themes/tumix-boot/tumix-boot.script

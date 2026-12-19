@@ -1,0 +1,11 @@
+task-xfce-desktop
+lightdm
+lightdm-gtk-greeter
+calamares
+calamares-settings-debian
+network-manager-gnome
+firefox-esr
+firefox-esr-l10n-es-es
+locales
+sudo
+gparted

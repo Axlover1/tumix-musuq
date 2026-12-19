@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+
+# Si se copió el SVG, convertirlo a PNG dentro del chroot o usar librsvg
+if [ -f /usr/share/backgrounds/tumix/wallpaper.svg ] && command -v rsvg-convert >/dev/null 2>&1; then
+    rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/tumix/wallpaper.svg -o /usr/share/backgrounds/tumix/wallpaper.png
+fi
+
+# Reemplazar el fondo por defecto de Debian/XFCE para que funcione en cualquier monitor (monitorVirtual-0, eDP-1, HDMI, etc.)
+if [ -f /usr/share/backgrounds/tumix/wallpaper.png ]; then
+    cp /usr/share/backgrounds/tumix/wallpaper.png /usr/share/images/desktop-base/default 2>/dev/null || true
+    for img in /usr/share/backgrounds/xfce/*.png /usr/share/backgrounds/xfce/*.svg /usr/share/desktop-base/*/wallpaper/contents/images/*.svg /usr/share/desktop-base/*/wallpaper/contents/images/*.png; do
+        [ -f "$img" ] && cp /usr/share/backgrounds/tumix/wallpaper.png "$img" 2>/dev/null || true
+    done
+fi
+
+# Configuración global de XFCE (/etc/xdg) para tema oscuro e íconos Papirus-Dark
+mkdir -p /etc/xdg/xfce4/xfconf/xfce-perchannel-xml
+
+cat << "XSETTINGS" > /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="Arc-Dark"/>
+    <property name="IconThemeName" type="string" value="Papirus-Dark"/>
+  </property>
+</channel>
+XSETTINGS
+
+# Renombrar acceso directo de instalación en el escritorio de /etc/skel
+if [ -f /etc/skel/Desktop/install-debian.desktop ]; then
+    sed -i "s/Install Debian/Instalar TumiX Musuq/g" /etc/skel/Desktop/install-debian.desktop
+fi

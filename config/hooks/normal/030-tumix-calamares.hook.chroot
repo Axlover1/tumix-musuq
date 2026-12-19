@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+# Buscar y renombrar cualquier acceso directo de Calamares en /etc/skel y /usr/share/applications
+for f in /etc/skel/Desktop/*.desktop /etc/skel/Escritorio/*.desktop /usr/share/applications/install-debian.desktop /usr/share/applications/calamares.desktop; do
+    if [ -f "$f" ]; then
+        sed -i "s/Install Debian/Instalar TumiX Musuq/g" "$f"
+        sed -i "s/Debian GNU\/Linux/TumiX Musuq 1.0/g" "$f"
+        sed -i "s/^Icon=.*/Icon=system-software-install/" "$f"
+    fi
+done
+
+# Personalizar el archivo de marca de Calamares si existe
+if [ -f /etc/calamares/branding/debian/branding.desc ]; then
+    sed -i "s/Debian GNU\/Linux/TumiX Musuq/g" /etc/calamares/branding/debian/branding.desc
+    sed -i "s/Debian/TumiX Musuq/g" /etc/calamares/branding/debian/branding.desc
+fi

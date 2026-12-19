@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=TumiX Desktop Fix
+Exec=/bin/sh -c "sleep 2; for d in \"$HOME/Desktop\" \"$HOME/Escritorio\"; do f=\"$d/calamares-install-debian.desktop\"; if [ -f \"$f\" ]; then if [ -d /run/live/medium ]; then sed -i 's/^Name.*/Name=Instalar TumiX Musuq/; s/^Icon=.*/Icon=system-software-install/' \"$f\"; chmod +x \"$f\"; gio set -t string \"$f\" metadata::xfce-exe-checksum \"$(sha256sum \"$f\" | awk '{print $1}')\" 2>/dev/null || true; else rm -f \"$f\"; fi; fi; done"
+OnlyShowIn=XFCE;
+NoDisplay=true

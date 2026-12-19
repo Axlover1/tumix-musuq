@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <linearGradient id="redAndean" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo nocturno -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+
+  <!-- Chakana (Cruz Andina) sutil de fondo -->
+  <g transform="translate(960, 480)" opacity="0.06" fill="#eab308">
+    <path d="M-90,-270 h180 v90 h90 v90 h90 v180 h-90 v90 h-90 v90 h-180 v-90 h-90 v-90 h-90 v-180 h90 v-90 h90 z"/>
+    <circle cx="0" cy="0" r="65" fill="#0f172a"/>
+  </g>
+
+  <!-- Emblema Tumi Estilizado -->
+  <g transform="translate(960, 460)">
+    <!-- Penacho semicircular superior -->
+    <path d="M -130,-90 A 130,115 0 0,1 130,-90 L 95,-65 A 90,75 0 0,0 -95,-65 Z" fill="url(#gold)"/>
+    <path d="M -85,-72 A 85,70 0 0,1 85,-72 L 65,-55 A 60,48 0 0,0 -65,-55 Z" fill="url(#redAndean)"/>
+    
+    <!-- Tocados laterales -->
+    <rect x="-125" y="-65" width="32" height="55" rx="6" fill="url(#gold)"/>
+    <rect x="93" y="-65" width="32" height="55" rx="6" fill="url(#gold)"/>
+
+    <!-- Rostro ceremonial -->
+    <rect x="-78" y="-62" width="156" height="82" rx="14" fill="url(#gold)"/>
+    <rect x="-66" y="-50" width="132" height="58" rx="8" fill="#0f172a"/>
+    <!-- Ojos alados -->
+    <path d="M -52,-25 L -16,-32 L -16,-16 L -52,-16 Z" fill="url(#gold)"/>
+    <path d="M 52,-25 L 16,-32 L 16,-16 L 52,-16 Z" fill="url(#gold)"/>
+    <!-- Detalle nasal/boca -->
+    <rect x="-10" y="-22" width="20" height="14" rx="3" fill="url(#redAndean)"/>
+    <rect x="-32" y="-3" width="64" height="6" rx="3" fill="url(#gold)"/>
+
+    <!-- Cuerpo / Empuñadura -->
+    <rect x="-24" y="24" width="48" height="75" rx="4" fill="url(#gold)"/>
+    <rect x="-14" y="34" width="28" height="55" rx="2" fill="url(#redAndean)"/>
+
+    <!-- Cuchilla ceremonial semicircular inferior -->
+    <path d="M -24,102 L 24,102 L 125,165 A 145,85 0 0,1 -125,165 Z" fill="url(#gold)"/>
+  </g>
+
+  <!-- Tipografía limpia -->
+  <text x="960" y="730" font-family="sans-serif" font-size="54" font-weight="bold" letter-spacing="8" fill="#f8fafc" text-anchor="middle">TUMIX MUSUQ</text>
+  <text x="960" y="772" font-family="sans-serif" font-size="20" letter-spacing="4" fill="#eab308" text-anchor="middle">SOFTWARE LIBRE EDUCATIVO · PERÚ</text>
+</svg>

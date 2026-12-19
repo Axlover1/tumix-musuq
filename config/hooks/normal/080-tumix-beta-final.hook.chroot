@@ -1,0 +1,57 @@
+#!/bin/sh
+set -e
+
+# A. Identidad oficial Beta 1.0 (Inti)
+cat << "OSREL" > /etc/os-release
+PRETTY_NAME="TumiX Musuq 1.0 Beta (Inti)"
+NAME="TumiX Musuq"
+VERSION_ID="1.0-beta"
+VERSION="1.0 Beta (Inti)"
+VERSION_CODENAME=inti
+ID=tumix
+ID_LIKE=debian
+HOME_URL="https://github.com"
+OSREL
+
+# B. Activar tema Plymouth TumiX Boot por defecto
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+plymouth-set-default-theme -R tumix-boot 2>/dev/null || plymouth-set-default-theme tumix-boot
+fi
+
+# C. Purgar configuraciones azules de Debian en LightDM y reemplazar imágenes de login
+rm -f /etc/lightdm/lightdm-gtk-greeter.conf.d/*debian* 2>/dev/null || true
+mkdir -p /etc/lightdm/lightdm-gtk-greeter.conf.d
+cp /etc/lightdm/lightdm-gtk-greeter.conf /etc/lightdm/lightdm-gtk-greeter.conf.d/99-tumix.conf
+
+for f in /usr/share/desktop-base/*/login/*.svg /usr/share/desktop-base/*/login/*.png /usr/share/images/desktop-base/login-background.svg /usr/share/desktop-base/*/grub/*.png /usr/share/desktop-base/*/grub/*.tga; do
+[ -f "$f" ] && cp /usr/share/backgrounds/tumix/wallpaper.png "$f" 2>/dev/null || true
+done
+
+# D. Personalizar Calamares 100% (logos, colores QSS y versión Beta)
+BRAND_DIR="/etc/calamares/branding/debian"
+if [ -d "$BRAND_DIR" ]; then
+for img in "$BRAND_DIR"/*.png "$BRAND_DIR"/*.svg; do
+[ -f "$img" ] && cp /usr/share/icons/hicolor/256x256/apps/tumix-logo.png "$img"
+done
+if [ -f "$BRAND_DIR/branding.desc" ]; then
+sed -i -E "s/sidebarBackground:[[:space:]]*\"#[0-9a-fA-F]+\"/sidebarBackground:    \"#14110f\"/g" "$BRAND_DIR/branding.desc"
+sed -i -E "s/sidebarText:[[:space:]]*\"#[0-9a-fA-F]+\"/sidebarText:          \"#f5efe6\"/g" "$BRAND_DIR/branding.desc"
+sed -i -E "s/sidebarTextSelect:[[:space:]]*\"#[0-9a-fA-F]+\"/sidebarTextSelect:    \"#14110f\"/g" "$BRAND_DIR/branding.desc"
+sed -i -E "s/sidebarTextHighlight:[[:space:]]*\"#[0-9a-fA-F]+\"/sidebarTextHighlight: \"#eab308\"/g" "$BRAND_DIR/branding.desc"
+sed -i "s/Debian GNU\/Linux/TumiX Musuq/g; s/Debian/TumiX Musuq/g; s/TumiX Musuq 13/TumiX Musuq 1.0 Beta (Inti)/g" "$BRAND_DIR/branding.desc"
+fi
+if [ -f "$BRAND_DIR/stylesheet.qss" ]; then
+sed -i -E "s/#2c4a5e|#292f34|#3daee9/#14110f/gi" "$BRAND_DIR/stylesheet.qss"
+fi
+fi
+
+# E. Configurar GRUB instalado con colores ceremoniales (dorado sobre obsidiana)
+if [ -f /etc/default/grub ]; then
+sed -i "s/^GRUB_DISTRIBUTOR=.*/GRUB_DISTRIBUTOR=\"TumiX Musuq 1.0 Beta\"/" /etc/default/grub
+grep -q "GRUB_COLOR_NORMAL" /etc/default/grub || echo "GRUB_COLOR_NORMAL=\"light-gray/black\"" >> /etc/default/grub
+grep -q "GRUB_COLOR_HIGHLIGHT" /etc/default/grub || echo "GRUB_COLOR_HIGHLIGHT=\"yellow/brown\"" >> /etc/default/grub
+fi
+
+# F. Actualizar caché de íconos global
+gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
+gtk-update-icon-cache -f /usr/share/icons/Papirus-Dark 2>/dev/null || true
